@@ -1,0 +1,7 @@
+A single standalone illustration for an instruction manual. Not an infographic, no title, no heading, no border, no frame. Pure black and white: thin, even black lines on a white background, light grey fills only for emphasis, dark grey only for screens. Slight three-quarter perspective, no shadows, no colour. Details that are too small to see are repeated, magnified, in a round loupe circle with a pointed tail to the spot in the main drawing. Almost no text: only quantities ("4x"), dimensions, part letters and symbols, exactly as given between quotes, and nothing else. Clean technical line drawing like a flat-pack furniture assembly booklet: uniform line weight, simple shapes, generous white space.
+
+Characters: two original adult handymen, not existing cartoon characters. Handyman A wears a cap with a visor and dungarees with a pencil in the chest pocket. Handyman B has short dark hair, round glasses, a short beard and dungarees. Both wear a jumper under the dungarees and work boots. Normal adult proportions, simple friendly faces, two arms and two hands each, five fingers per hand.
+
+Subject: a character sheet. Handyman A and Handyman B each shown twice, standing in a row on white with space between all four figures: Handyman A front view, Handyman A three-quarter view, Handyman B front view, Handyman B three-quarter view. Neutral standing pose, arms relaxed at the sides, hands open and empty, both feet on the ground. No tools, no furniture, no ground line.
+
+No text.
