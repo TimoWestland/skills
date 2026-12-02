@@ -13,6 +13,8 @@ metadata:
 Turn a short description of a physical job into an illustrated, mostly wordless manual as a
 PDF. Illustrations lead; text appears only where a drawing cannot carry the step.
 
+Not affiliated with or endorsed by IKEA; "IKEA-style" describes the look only (see `NOTICE`).
+
 ```
 /flatpack-manual <task description> [--basic | --refined] [--ref <file>]...
 ```

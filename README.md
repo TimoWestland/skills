@@ -3,6 +3,10 @@
 Agent skills I made, grouped by category. They follow the [Agent Skills](https://agentskills.io)
 format, so they work in Claude Code, Codex, Cursor and other agents that load skills.
 
+> **Trademarks:** these skills are not affiliated with, endorsed by or connected to any
+> company or brand they mention. flatpack-manual is not associated with IKEA in any way;
+> "IKEA-style" only describes a drawing style. See each skill's `NOTICE` file.
+
 ## Catalog
 
 ### Misc
@@ -34,6 +38,12 @@ below.
 The plugin installs its dependencies for you, but Claude Code only knows the
 `baoyu-skills` marketplace after you add it (second line). Plugin skills are namespaced:
 call it as `/flatpack-manual:flatpack-manual`, or just ask for a manual.
+
+Note: Claude Code installs dependencies per plugin, and baoyu-infographic ships inside the
+`baoyu-skills` plugin. The dependency therefore installs all 22 baoyu skills, including ones
+that can post to X, Weibo and WeChat. flatpack-manual uses only baoyu-infographic and never
+posts anything. To get just that one skill, install it with npx instead (see the requirements
+below) and skip the second line.
 
 ## Skills
 
