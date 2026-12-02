@@ -1,0 +1,25 @@
+flatpack-manual
+Copyright (c) 2026 Timo Westland. MIT License (see LICENSE in the repository root).
+
+TRADEMARKS
+
+This skill is not affiliated with, endorsed by, sponsored by or connected to IKEA or
+Inter IKEA Systems B.V. in any way. IKEA is a registered trademark of Inter IKEA Systems B.V.
+"IKEA-style" only describes the wordless, line-drawing look of flat-pack furniture manuals.
+The skill contains no IKEA artwork, logos or manuals, and it does not put the IKEA name,
+logo or artwork in the manuals it makes.
+
+GENERATED MANUALS
+
+The manuals this skill makes are AI-generated. Check measurements, loads and safety steps
+against the product documentation, and hire a professional for work you are not sure about.
+
+THIRD-PARTY MATERIAL
+
+- assets/fonts/: Noto Sans and Noto Sans Math, Copyright 2022 The Noto Project Authors,
+  under the SIL Open Font License 1.1 (assets/fonts/OFL.txt).
+- assets/style-refs/: style and character reference images made for this skill with an
+  AI image model; part of this skill under the MIT License.
+- references/illustration-briefs.md: the image backend order and the "raster only" and
+  "no text patching" rules are adapted from baoyu-infographic
+  (https://github.com/JimLiu/baoyu-skills), Copyright (c) 2026 Jim Liu, MIT License.

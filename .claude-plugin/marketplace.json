@@ -1,0 +1,23 @@
+{
+  "name": "timowestland-skills",
+  "owner": {
+    "name": "Timo Westland"
+  },
+  "metadata": {
+    "description": "Agent skills by Timo Westland, grouped by category"
+  },
+  "plugins": [
+    {
+      "name": "flatpack-manual",
+      "description": "Researches a physical job and creates an IKEA-style illustrated instruction manual as a PDF.",
+      "version": "0.1.0",
+      "category": "misc",
+      "license": "MIT",
+      "source": "./skills/misc/flatpack-manual",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}
