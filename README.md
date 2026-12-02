@@ -24,26 +24,17 @@ npx skills add TimoWestland/skills --skill flatpack-manual -g
 ```
 
 Leave out `--skill` to pick from a list, or `-g` to install into the current project only.
-`npx skills` does not install dependencies, so also install the ones listed under the skill
-below.
+Check the requirements listed under each skill below.
 
 ### Claude Code plugin
 
 ```
 /plugin marketplace add TimoWestland/skills
-/plugin marketplace add JimLiu/baoyu-skills
 /plugin install flatpack-manual@timowestland-skills
 ```
 
-The plugin installs its dependencies for you, but Claude Code only knows the
-`baoyu-skills` marketplace after you add it (second line). Plugin skills are namespaced:
-call it as `/flatpack-manual:flatpack-manual`, or just ask for a manual.
-
-Note: Claude Code installs dependencies per plugin, and baoyu-infographic ships inside the
-`baoyu-skills` plugin. The dependency therefore installs all 22 baoyu skills, including ones
-that can post to X, Weibo and WeChat. flatpack-manual uses only baoyu-infographic and never
-posts anything. To get only the skills you need, use the npx install above for both
-flatpack-manual and baoyu-infographic instead of the plugin.
+Plugin skills are namespaced: call it as `/flatpack-manual:flatpack-manual`, or just ask
+for a manual.
 
 ## Skills
 
@@ -76,10 +67,9 @@ work is kept in `flatpack/<job-name>/`, so you can ask for changes later.
 
 - Python 3.10+ with `pillow` and `pypdfium2`.
 - Google Chrome or Chromium to print the PDF (or `pip install weasyprint`).
-- The [baoyu-infographic](https://github.com/JimLiu/baoyu-skills) skill
-  (`npx skills add JimLiu/baoyu-skills --skill baoyu-infographic -g`), plus an image backend it
-  can resolve: the Codex CLI (`codex login`), a native image tool in your agent, or
-  `baoyu-image-gen`. flatpack-manual uses it only to pick the backend and follow its rules.
+- An image generation backend: a native image tool in your agent (Codex, Cursor), the
+  Codex CLI (`codex login`), or the
+  [baoyu-image-gen](https://github.com/JimLiu/baoyu-skills) skill.
 - Claude.ai on the web is not supported (no image backend and no PDF printer there).
 
 Tests: `uv run --with pytest --with pillow --with pypdfium2 pytest skills/misc/flatpack-manual/scripts`

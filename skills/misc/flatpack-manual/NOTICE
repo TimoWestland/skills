@@ -20,6 +20,6 @@ THIRD-PARTY MATERIAL
   under the SIL Open Font License 1.1 (assets/fonts/OFL.txt).
 - assets/style-refs/: style and character reference images made for this skill with an
   AI image model; part of this skill under the MIT License.
-- baoyu-infographic (https://github.com/JimLiu/baoyu-skills), Copyright (c) 2026 Jim Liu,
-  MIT License: a separate skill this skill uses. It is not included here; users install it
-  from its own repository.
+- references/illustration-briefs.md: the image backend order and the "raster only" and
+  "no text patching" rules are adapted from baoyu-infographic
+  (https://github.com/JimLiu/baoyu-skills), Copyright (c) 2026 Jim Liu, MIT License.

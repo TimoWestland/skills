@@ -6,7 +6,6 @@
   "metadata": {
     "description": "Agent skills by Timo Westland, grouped by category"
   },
-  "allowCrossMarketplaceDependenciesOn": ["baoyu-skills"],
   "plugins": [
     {
       "name": "flatpack-manual",
@@ -16,9 +15,8 @@
       "license": "MIT",
       "source": "./skills/misc/flatpack-manual",
       "strict": false,
-      "skills": ["./"],
-      "dependencies": [
-        { "name": "baoyu-skills", "marketplace": "baoyu-skills" }
+      "skills": [
+        "./"
       ]
     }
   ]

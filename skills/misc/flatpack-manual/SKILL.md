@@ -2,10 +2,9 @@
 name: flatpack-manual
 description: Researches a physical job and creates an IKEA-style illustrated instruction manual as a PDF, with a cover, specs, tools, do and don't hazard pages, parts, and numbered step illustrations. Use when the user asks for an IKEA-style manual, assembly instructions, a how-to or repair manual, a build guide for furniture, a wall mount, a bike, a car part, an appliance or a DIY project, or a better version of a bad manual, for example "make a manual for mounting my TV", "instructions to replace my bike chain", "the manual for this cabinet is useless, make a clear one". Also triggered by /flatpack-manual. Do not use for infographics, for reading or explaining an existing manual, or for software and on-screen tasks.
 license: MIT
-compatibility: Needs Python 3.10+ with Pillow and pypdfium2, Google Chrome or Chromium (or WeasyPrint) to print the PDF, and the baoyu-infographic skill with an image backend it can resolve (Codex CLI, a native image tool, or baoyu-image-gen). Web search helps the research step.
+compatibility: Needs Python 3.10+ with Pillow and pypdfium2, Google Chrome or Chromium (or WeasyPrint) to print the PDF, and an image generation backend (a native image tool in the agent, the Codex CLI, or baoyu-image-gen). Web search helps the research step.
 metadata:
   version: 0.1.0
-  dependencies: baoyu-infographic
 ---
 
 # flatpack-manual
@@ -84,9 +83,8 @@ Prefer a single phase. Prefer no text on a step.
 
 1. Read `references/illustration-briefs.md` and `references/manual-json.md`.
 2. Write one prompt file per image in `prompts/`.
-3. Load the `baoyu-infographic` skill once, only to resolve the image backend and follow its
-   rules. Do not run its infographic workflow or its confirmation step. If no backend
-   resolves, stop and tell the user which backends would work.
+3. Pick the image backend with the order in `references/illustration-briefs.md`. If none is
+   available, stop and tell the user which backends would work.
 4. Generate canonical references (recurring objects). Attach `assets/style-refs/style-sheet.png`
    (or the `--ref` file) to every image, and `assets/style-refs/character-sheet.png` when
    people appear.

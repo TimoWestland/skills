@@ -72,9 +72,21 @@ use at most 3.
 
 ## Calling the backend
 
-Load the `baoyu-infographic` skill once per manual, only to resolve the image backend with its
-"Image Generation Tools" order and to follow its rules (prompt files, raster only, no text
-patching). Do not run its infographic workflow, its analysis files or its confirmation step.
+Pick the backend once per manual; the first match wins:
+
+1. The user names a backend → use it.
+2. The agent has a native image tool (Codex `imagegen`, Cursor `GenerateImage`, Hermes
+   `image_generate`, ...) → use it.
+3. The `codex` CLI is on `PATH` and logged in (`codex login status`) → `codex exec` (below).
+4. The `baoyu-image-gen` skill is installed → use it with its `--ref` option.
+5. None → stop and tell the user these options.
+
+Two rules for every backend:
+- **Raster only.** Never draw an illustration with SVG, HTML, canvas or other code.
+- **No text patching.** Never cover or rewrite text inside a generated image with an overlay
+  or image editing code; regenerate from a corrected prompt.
+
+(Backend order and rules adapted from baoyu-infographic by Jim Liu, MIT; see `NOTICE`.)
 
 Then send each prompt file to the resolved backend yourself.
 
