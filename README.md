@@ -42,8 +42,8 @@ call it as `/flatpack-manual:flatpack-manual`, or just ask for a manual.
 Note: Claude Code installs dependencies per plugin, and baoyu-infographic ships inside the
 `baoyu-skills` plugin. The dependency therefore installs all 22 baoyu skills, including ones
 that can post to X, Weibo and WeChat. flatpack-manual uses only baoyu-infographic and never
-posts anything. To get just that one skill, install it with npx instead (see the requirements
-below) and skip the second line.
+posts anything. To get only the skills you need, use the npx install above for both
+flatpack-manual and baoyu-infographic instead of the plugin.
 
 ## Skills
 
