@@ -37,7 +37,9 @@ image shows the safe way without a check; the page draws the check.
    "In many countries only a licensed installer may do this work. Check the rules where you
    live. If you are unsure, hire a professional."
 2. A first step: isolate (breaker off and locked / gas valve closed).
-3. A second step: verify (voltage tester on every wire / leak spray after reconnecting).
+3. A verify step. Electrical: right after isolating, a voltage tester on every wire. Gas: after
+   reconnecting and before the appliance is used again, leak spray on every joint, following
+   the manufacturer's procedure from the research.
 4. A hazard pair for the main risk.
 
 The skill does not refuse these jobs, but these four items are never left out.

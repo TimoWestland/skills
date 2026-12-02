@@ -12,7 +12,8 @@ from pathlib import Path
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 OUTCOMES = {"ok", "stop"}
-SPEC_PAGE_BUDGET = 24  # table rows a specs page holds; one alert counts as 3 rows
+SPEC_PAGE_BUDGET = 24  # table rows a specs page holds
+ALERT_ROWS = 3  # rows one alert takes on a specs page
 HAZARDS_PER_PAGE = 1  # don't above do, one pair per page
 
 
@@ -124,15 +125,30 @@ def _pair_steps(steps: list[dict]) -> list[list[dict]]:
     return groups
 
 
+def _spec_units(manual: dict) -> list[tuple[int, str, dict]]:
+    """(rows used, kind, item) in page order: spec tables cut to fit a page, then alerts."""
+    units = []
+    for spec in manual.get("specs", []):
+        rows = spec.get("rows", [])
+        for i in range(0, max(len(rows), 1), SPEC_PAGE_BUDGET):
+            chunk = rows[i:i + SPEC_PAGE_BUDGET]
+            units.append((max(len(chunk), 1), "specs", {**spec, "rows": chunk}))
+    units += [(ALERT_ROWS, "alerts", alert) for alert in manual.get("alerts", [])]
+    return units
+
+
 def _spec_pages(manual: dict) -> list[Page]:
-    specs, alerts = manual.get("specs", []), manual.get("alerts", [])
-    if not specs and not alerts:
-        return []
-    rows = sum(len(s.get("rows", [])) for s in specs)
-    if not specs or not alerts or rows + 3 * len(alerts) <= SPEC_PAGE_BUDGET:
-        return [Page("specs", items=[{"specs": specs, "alerts": alerts}])]
-    return [Page("specs", items=[{"specs": specs, "alerts": []}]),
-            Page("specs", items=[{"specs": [], "alerts": alerts}])]
+    titled = [p for p in manual["phases"] if p.get("title")]
+    overview = len(titled) if len(titled) > 1 else 0  # phase overview lines on the first page
+    pages: list[dict] = []
+    used = SPEC_PAGE_BUDGET
+    for cost, kind, item in _spec_units(manual):
+        if used + cost > SPEC_PAGE_BUDGET:
+            pages.append({"specs": [], "alerts": [], "first": not pages})
+            used = overview if len(pages) == 1 else 0
+        pages[-1][kind].append(item)
+        used += cost
+    return [Page("specs", items=[page]) for page in pages]
 
 
 def paginate(manual: dict) -> list[Page]:

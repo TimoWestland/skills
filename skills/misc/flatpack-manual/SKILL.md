@@ -22,7 +22,8 @@ PDF. Illustrations lead; text appears only where a drawing cannot carry the step
 - `--refined`: cover approval, zoomed review, fix rounds (the recommended mode).
   `--basic`: one pass, faster and cheaper, some image mistakes may remain.
   No flag: ask in the decision round, with refined as the recommended answer.
-- `--ref`: an extra style reference for the illustrations (local use).
+- `--ref`: an extra style reference for the illustrations. It is sent to the image backend
+  with every request, and that backend may be a cloud service.
 
 Ask questions with the agent's question tool (`AskUserQuestion` in Claude Code). Without one,
 write a numbered list of questions with lettered options and wait for the reply. Always put the

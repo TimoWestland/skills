@@ -10,7 +10,7 @@ Optional pages are dropped when they would be empty.
 | # | Page | Content | When |
 |---|---|---|---|
 | 1 | Cover | Title in caps (42pt, letter spacing 0.06em) at the top. End-result illustration full width, centered in the rest of the page. No page number. | always |
-| 2 | Specifications + alerts | `specs_title` (optional), one table per product, a phase overview when there are 2+ phases, then the alerts. Alerts move to their own page when the specs are long (more than 24 rows incl. 3 per alert). | specs or alerts exist |
+| 2 | Specifications + alerts | `specs_title` (optional), one table per product, a phase overview when there are 2+ phases, then the alerts. A page holds 24 rows (an alert counts as 3); more content continues on the next page, long tables split. The phase overview is on the first of these pages. | specs or alerts exist |
 | 3 | Tools and required items | Title, overview illustration with the characters, names line, optional groups (e.g. "only for X") with their own small illustration. Parts and materials are not here. | always |
 | 4 | Hazards | One pair per page: "don't" above, "do" below. The template draws the big cross on "don't" and a check marker on "do". | a hazard exists |
 | 5 | Materials | Optional title, illustration of the raw materials with sizes and counts as on-image labels. | raw materials |

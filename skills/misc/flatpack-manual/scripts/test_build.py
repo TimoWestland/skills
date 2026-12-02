@@ -8,11 +8,16 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 from manual_model import ManualError, load_manual, paginate, slugify  # noqa: E402
 
-# 1x1 white PNG
-PNG = bytes.fromhex(
-    "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
-    "1f15c4890000000d49444154789c63f8ffff3f0005fe02fea7d6a5d50000000049454e44ae426082"
-)
+def _white_png() -> bytes:
+    import io
+    from PIL import Image as PILImage
+
+    buf = io.BytesIO()
+    PILImage.new("RGB", (1, 1), "white").save(buf, "PNG")
+    return buf.getvalue()
+
+
+PNG = _white_png()  # 1x1 white PNG
 
 
 def make_manual(tmp_path: Path, **overrides) -> Path:
@@ -183,7 +188,10 @@ def test_builds_pdf_with_page_count(tmp_path):
     path = make_manual(tmp_path, phases=[{"title": "", "steps": steps("1", "2", "3s")}])
     out = tmp_path / "out.pdf"
     build_manual.build(path, out)
-    assert len(pypdfium2.PdfDocument(str(out))) == len(paginate(load_manual(path)))
+    pdf = pypdfium2.PdfDocument(str(out))
+    assert len(pdf) == len(paginate(load_manual(path)))
+    images = [o for o in pdf[0].get_objects() if o.type == pypdfium2.raw.FPDF_PAGEOBJ_IMAGE]
+    assert images, "cover image was not embedded"
 
 
 # --- Task 5: image prep and page render --------------------------------------
@@ -275,3 +283,40 @@ def test_prep_whitens_cream_paper(tmp_path):
 def test_lone_step_page_is_marked_single(tmp_path):
     html = build_html(tmp_path, phases=[{"title": "", "steps": steps("1", "2s")}])
     assert 'class="page steps single"' in html
+
+
+# --- PR review fixes ---------------------------------------------------------
+def test_fixture_png_is_valid():
+    import io
+    from PIL import Image as PILImage
+
+    PILImage.open(io.BytesIO(PNG)).load()  # raises on a corrupt PNG
+
+
+def _spec_pages(tmp_path, rows=0, n_alerts=0):
+    specs = [{"product": "TV", "rows": [[f"k{i}", "v"] for i in range(rows)]}] if rows else []
+    alerts = [{"label": "LET OP", "text": f"alert {i}"} for i in range(n_alerts)]
+    pages = paginate(load_manual(make_manual(tmp_path, specs=specs, alerts=alerts)))
+    return [p for p in pages if p.kind == "specs"]
+
+
+def test_long_specs_split_across_pages(tmp_path):
+    pages = _spec_pages(tmp_path, rows=60)
+    assert len(pages) == 3
+    rows = [r[0] for p in pages for s in p.items[0]["specs"] for r in s["rows"]]
+    assert rows == [f"k{i}" for i in range(60)]
+
+
+def test_many_alerts_split_across_pages(tmp_path):
+    pages = _spec_pages(tmp_path, n_alerts=10)  # 10 x 3 rows > 24
+    assert len(pages) == 2
+    texts = [a["text"] for p in pages for a in p.items[0]["alerts"]]
+    assert texts == [f"alert {i}" for i in range(10)]
+
+
+def test_phase_overview_on_alerts_only_page(tmp_path):
+    phases = [{"title": "Mal maken", "cover": "images/x.png", "steps": steps("1", "2")},
+              {"title": "Ophangen", "cover": "images/x.png", "steps": steps("1")}]
+    html = build_html(tmp_path, phases=phases, alerts=[{"label": "LET OP", "text": "Zachte muur."}])
+    specs = html.split('<section class="page specs')[1].split("</section>")[0]
+    assert "Mal maken" in specs

@@ -81,7 +81,7 @@ def _specs(manual: dict, page: Page) -> str:
     for spec in page.items[0]["specs"]:
         rows = "".join(f"<tr><td>{e(str(k))}</td><td>{e(str(v))}</td></tr>" for k, v in spec.get("rows", []))
         out.append(f'<div class="spec"><h2>{e(spec.get("product", ""))}</h2><table>{rows}</table></div>')
-    if page.items[0]["specs"]:
+    if page.items[0]["first"]:
         out.append(_phase_overview(manual))
     for alert in page.items[0]["alerts"]:
         label = f'<span class="label">{e(alert["label"])}</span>' if alert.get("label") else ""

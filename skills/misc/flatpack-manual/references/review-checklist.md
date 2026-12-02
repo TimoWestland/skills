@@ -20,7 +20,7 @@ Read at workflow step 6. Review the **rendered pages** (`render_pages.py`), not 
 - Every hazard from `research.md` is on a hazard page, in an alert or in a step.
 - Electrical or gas job: all four mandatory items from `hazard-patterns.md` are present, in
   every mode: the licensed-installer alert first in the alerts, an isolate step, a verify step
-  (voltage tester / leak spray), and a hazard pair. A manual without them does not ship.
+  (voltage tester right after isolating / leak spray after reconnecting), and a hazard pair. A manual without them does not ship.
 
 ## 3. Language
 

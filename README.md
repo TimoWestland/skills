@@ -56,7 +56,8 @@ licensed-installer alert and isolate-and-verify steps.
 - `--refined` (recommended; asked when you give no flag): you approve the cover first, every
   illustration is checked up close and fixed when wrong. Slower, more image generations.
 - `--basic`: one pass, faster and cheaper; some illustration mistakes may remain.
-- `--ref`: your own style reference image or PDF page, used locally only.
+- `--ref`: your own style reference image or PDF page. It is sent to the image backend with
+  every request, and that backend may be a cloud service, so do not use confidential images.
 
 Attach photos, the existing manual or a product link to give the research better sources. The
 work is kept in `flatpack/<job-name>/`, so you can ask for changes later.
